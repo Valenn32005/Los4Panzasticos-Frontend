@@ -1,9 +1,31 @@
 <script>
     export let data;
+    let searchQuery = '';
+
+    function handleSearch() {
+        if (searchQuery.trim() !== '') {
+            const pokemon = data.pokemons.find(p => p.nombre.toLowerCase() === searchQuery.trim().toLowerCase());
+
+            if (pokemon) {
+                window.location.href = `/pokemons/${pokemon.id_pokemon}`;
+            }
+        }
+    }
 </script>
 
-<div class="titulo_cuadro">
-<h1>Pokedex</h1>
+<!-- Título sin el cuadrado -->
+<h1 class="titulo">Pokedex</h1>
+
+<!-- Contenedor del buscador -->
+<div class="search-container">
+    <input 
+        type="text" 
+        bind:value={searchQuery} 
+        placeholder="Buscar Pokémon por nombre..." 
+        class="search-input"
+        on:input="{handleSearch}" 
+    />
+    <button on:click="{handleSearch}" class="search-button">Buscar</button>
 </div>
 
 <table class="pokemon_table">
@@ -14,7 +36,6 @@
             <th>Peso</th>
             <th>Altura</th>
             <th>Tipo</th>
-            
         </tr>
     </thead>
     <tbody>
@@ -25,7 +46,9 @@
                         <img src="{pokemon.imagen}" alt="{pokemon.nombre}">
                     </div>
                 </td>
-                <td style="font-size:20px"><a class="hover-color" href="/pokemons/{pokemon.id_pokemon}">{pokemon.nombre}</a></td>
+                <td style="font-size:20px">
+                    <a class="hover-color" href="/pokemons/{pokemon.id_pokemon}">{pokemon.nombre}</a>
+                </td>
                 <td>{(pokemon.peso/10)} kg</td>
                 <td>{(pokemon.altura/10)} m</td>
                 <td>
@@ -35,24 +58,22 @@
             </tr>
         {/each}
     </tbody>
- </table>
+</table>
 
 <style>
-    h1 {
-      text-align: center;
-    }
-    
-    .titulo_cuadro{
-        background-color: rgb(255, 255, 255);
-        padding: 10px;
-        border-radius: 10px;
-        margin-top: 50px;
-        width: fit-content;
-        margin-left: auto;
-        margin-right: auto;
-        border: 5px solid black;
+    /* Importando la tipografía de Google Fonts */
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+    /* Estilos para el título */
+    .titulo {
+        text-align: center;
+        font-family: 'Press Start 2P', cursive;  /* Usando la fuente retro */
+        font-size: 50px;  /* Haciendo el tamaño más grande */
+        margin-top: 30px;
+        color: #FF0000;  /* Color rojo como en los juegos de Pokémon */
     }
 
+    /* Estilos para la tabla de Pokémon */
     .pokemon_table{
       width: 55%;
       border-collapse: collapse;
@@ -77,15 +98,15 @@
         background-color: rgb(238, 230, 187); 
     }
 
-    
+    /* Estilos para la imagen de los Pokémon */
     .imagen {
-        background-color: rgb(58, 58, 58);  
+        background-color: rgb(203, 202, 202);  
         padding:10px;
         text-align:center; 
         border-radius:20%;
-
     }
-        
+
+    /* Estilos para los enlaces */
     .hover-color {
         text-decoration: none;
         color: black; 
@@ -95,12 +116,43 @@
     .hover-color:hover {
         color: blue;
     }
-    
+
+    /* Estilos para las imágenes de la tabla */
     .pokemon_table img {
         display: block;
         margin: 0 auto;  
         max-width: 80px;  
         max-height: 80px;  
         object-fit: contain;  
+    }
+
+    /* Estilos para el contenedor del buscador */
+    .search-container {
+        display: flex;
+        justify-content: flex-end;
+        margin: 20px;
+    }
+
+    .search-input {
+        padding: 10px;
+        font-size: 16px;
+        margin-right: 10px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        width: 250px;
+    }
+
+    .search-button {
+        padding: 10px 20px;
+        font-size: 16px;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .search-button:hover {
+        background-color: #45a049;
     }
 </style>
