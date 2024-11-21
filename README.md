@@ -30,4 +30,11 @@ Parte_3:
 2. No se realizo la parte optativa (creacion de pokemones).
 3. La organizacion fue llevada a cabo mediante el "TRELLO" -> "https://trello.com/invite/b/66fddbc5229958cd35fecd21/ATTI3cf2f2c83d5285af09ef9d0c9a8fc4b3543B29B6/tp-2-intro"
    en el que se explica detalladamente cual parte del FrontEnd hizo cada compañero.
-     
+
+- Informacion Importante:
+    - para poder utilizarlo debera instalar:
+        - instalar nvm: curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
+        - instalar la ultima version: nvm install node
+    - para poder utilizar Svelte:
+        - npx sv create <dir_name> y debera elegir SvelteKit minimal.
+        - npm run dev -> para correrlo.
