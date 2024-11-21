@@ -1,12 +1,12 @@
-export async function load({ params }) {
-    const url = new URL(`http://localhost:8000/pokemons/${params.id}`);
+export async function load({params}) {
+    let url = new URL(`http://0.0.0.0:8000/pokemons/${params.id}`)
     const response = await fetch(url);
     if (!response.ok) {
-        throw new Error('Error al cargar el Pokémon');
+        throw new Error('Error al cargar el PokÃ©mon');
     }
-    const pokemon = await response.json();
-    
-    console.log(pokemon); 
-    
-    return { pokemon };
+    let pokemon = await response.json();
+
+    return {
+        pokemon: pokemon 
+    };
 }

@@ -20,10 +20,12 @@
     <tbody>
         {#each data.pokemons as pokemon}
             <tr>
-                <td class="imagen">
-                    <img src="{pokemon.imagen}" alt="{pokemon.nombre}">
+                <td>
+                    <div class="imagen">
+                        <img src="{pokemon.imagen}" alt="{pokemon.nombre}">
+                    </div>
                 </td>
-                <td><a href="/pokemons/{pokemon.id_pokemon}">{pokemon.nombre}</a></td>
+                <td style="font-size:20px"><a class="hover-color" href="/pokemons/{pokemon.id_pokemon}">{pokemon.nombre}</a></td>
                 <td>{(pokemon.peso/10)} kg</td>
                 <td>{(pokemon.altura/10)} m</td>
                 <td>
@@ -77,12 +79,22 @@
 
     
     .imagen {
-        background-color: white;  
+        background-color: rgb(58, 58, 58);  
         padding:10px;
-        text-align:center;
+        text-align:center; 
+        border-radius:20%;
 
     }
+        
+    .hover-color {
+        text-decoration: none;
+        color: black; 
+        transition: color 0.3s ease;
+    }
 
+    .hover-color:hover {
+        color: blue;
+    }
     
     .pokemon_table img {
         display: block;
