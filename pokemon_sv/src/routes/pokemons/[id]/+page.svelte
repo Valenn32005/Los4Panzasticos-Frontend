@@ -190,9 +190,9 @@
     text-align: center;
 }
 
-.pokemon-details h2 {
+.pokemon-details h2 { 
     font-size: 1.5rem;
-    color: #333;
+    color: #333;  
     margin: 0;
 }
 

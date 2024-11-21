@@ -106,7 +106,7 @@
         border-radius:20%;
     }
 
-    /* Estilos para los enlaces */
+    /* Estilos para los enlaces */  
     .hover-color {
         text-decoration: none;
         color: black; 

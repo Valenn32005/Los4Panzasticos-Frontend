@@ -8,5 +8,5 @@ export async function load({params}) {
 
     return {
         pokemon: pokemon 
-    };
-}
+    }; 
+}  
