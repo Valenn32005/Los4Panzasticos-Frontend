@@ -13,10 +13,9 @@
     }
 </script>
 
-<!-- Título sin el cuadrado -->
 <h1 class="titulo">Pokedex</h1>
 
-<!-- Contenedor del buscador -->
+
 <div class="search-container">
     <input 
         type="text" 
@@ -61,19 +60,17 @@
 </table>
 
 <style>
-    /* Importando la tipografía de Google Fonts */
+    
     @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
-    /* Estilos para el título */
     .titulo {
         text-align: center;
-        font-family: 'Press Start 2P', cursive;  /* Usando la fuente retro */
-        font-size: 50px;  /* Haciendo el tamaño más grande */
+        font-family: 'Press Start 2P', cursive;  
+        font-size: 50px;  
         margin-top: 30px;
-        color: #FF0000;  /* Color rojo como en los juegos de Pokémon */
+        color: #FF0000;  
     }
 
-    /* Estilos para la tabla de Pokémon */
     .pokemon_table{
       width: 55%;
       border-collapse: collapse;
@@ -98,7 +95,7 @@
         background-color: rgb(238, 230, 187); 
     }
 
-    /* Estilos para la imagen de los Pokémon */
+   
     .imagen {
         background-color: rgb(203, 202, 202);  
         padding:10px;
@@ -106,7 +103,7 @@
         border-radius:20%;
     }
 
-    /* Estilos para los enlaces */  
+  
     .hover-color {
         text-decoration: none;
         color: black; 
@@ -117,7 +114,6 @@
         color: blue;
     }
 
-    /* Estilos para las imágenes de la tabla */
     .pokemon_table img {
         display: block;
         margin: 0 auto;  
@@ -126,7 +122,7 @@
         object-fit: contain;  
     }
 
-    /* Estilos para el contenedor del buscador */
+   
     .search-container {
         display: flex;
         justify-content: flex-end;
