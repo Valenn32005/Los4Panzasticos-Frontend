@@ -1,0 +1,24 @@
+/* Footer */
+footer p {
+    text-align: center;
+    font-size: 1em;
+    margin-top: 10px;
+}
+
+footer table {
+    width: 100%;
+    margin-top: 20px;
+    text-align: center;
+}
+
+footer th, footer td {
+    padding: 10px;
+}
+
+footer th {
+    background-color: #ff5733;
+}
+
+footer td {
+    background-color: #000000;
+}
