@@ -1,3 +1,4 @@
+HEAD
 # Los4Panzasticos3
 Tercera parte de proyecto TB022.
 
@@ -15,7 +16,7 @@ uso general:
     para clonar el repositorio: git@github.com:Los-cuatro-panzasticos/Los4Panzasticos3.git
     El frontend pedido fue implementado utilizando Svelte.
     
-Parte_3:
+Parte_3: 
   La parte 3 de nuestro trabajo, se basa en el desarrollo del FrontEnd de nuestra pagina web.
   La misma tendra acceso a diferentes referencias de pokemones:
   1. Pagina de inicio -> Reciba al usuario y le presente nuestra aplicación.
@@ -30,6 +31,7 @@ Parte_3:
 2. No se realizo la parte optativa (creacion de pokemones).
 3. La organizacion fue llevada a cabo mediante el "TRELLO" -> "https://trello.com/invite/b/66fddbc5229958cd35fecd21/ATTI3cf2f2c83d5285af09ef9d0c9a8fc4b3543B29B6/tp-2-intro"
    en el que se explica detalladamente cual parte del FrontEnd hizo cada compañero.
+<<<<<<< HEAD
 
 - Informacion Importante:
     - para poder utilizarlo debera instalar:
@@ -38,3 +40,43 @@ Parte_3:
     - para poder utilizar Svelte:
         - npx sv create <dir_name> y debera elegir SvelteKit minimal.
         - npm run dev -> para correrlo.
+
+# sv
+
+Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+
+## Creating a project
+
+If you're seeing this, you've probably already done this step. Congrats!
+
+```bash
+# create a new project in the current directory
+npx sv create
+
+# create a new project in my-app
+npx sv create my-app
+```
+
+## Developing
+
+Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+
+```bash
+npm run dev
+
+# or start the server and open the app in a new browser tab
+npm run dev -- --open
+```
+
+## Building
+
+To create a production version of your app:
+
+```bash
+npm run build
+```
+
+You can preview the production build with `npm run preview`.
+
+> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+
