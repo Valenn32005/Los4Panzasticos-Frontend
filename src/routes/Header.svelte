@@ -6,7 +6,7 @@
             <li><button class="btn" on:click={() => location.href = '/'}>Inicio</button></li>
             <li><button class="btn" on:click={() => location.href = '/pokemons/'}>Pokemon</button></li>
             <li><button class="btn" on:click={() => location.href = '/equipos/'}>Equipos</button></li>
-            <li><button class="btn" on:click={() => location.href = '#movimientos'}>Movimientos</button></li>
+            <li><button class="btn" on:click={() => location.href = '/movimientos/'}>Movimientos</button></li>
             <li><button class="btn" on:click={() => window.location.href = 'https://www.pokemon.com/el/noticias-pokemon'}>Noticias</button></li>
 
             <!-- Logo o imagen adicional -->

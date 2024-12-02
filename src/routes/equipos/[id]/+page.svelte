@@ -9,7 +9,7 @@
         {#each data.equipo.pokemons_equipo as pokemon}
             <div class="lista-vertical">
                 <div class="header-rojo">
-                    <h3><a href="/pokemones/{pokemon.id_pokemon_base}" class="hover-color">{pokemon.pokemon_base.nombre}</a></h3>                
+                    <h3><a href="/pokemons/{pokemon.id_pokemon_base}" class="hover-color">{pokemon.pokemon_base.nombre}</a></h3>                
                 </div>
                 <div class="img-table">
                     <img src ={pokemon.pokemon_base.imagen} alt="{pokemon.pokemon_base.nombre}"/>
@@ -41,7 +41,7 @@
                         <tbody>
                             {#each [pokemon.movimiento_1,pokemon.movimiento_2,pokemon.movimiento_3,pokemon.movimiento_4].filter(mov => mov !== null) as movimiento}
                                 <tr>
-                                    <td class="hover-name"><a href="/moves/{movimiento.id_movimiento}">{movimiento.nombre}</a></td>
+                                    <td class="hover-name"><a href="/movimientos/{movimiento.id_movimiento}">{movimiento.nombre}</a></td>
                                     <td>{movimiento.tipo}</td>
                                     <td>{movimiento.effect}</td>
                                 </tr>
