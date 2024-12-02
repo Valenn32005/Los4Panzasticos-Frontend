@@ -1,12 +1,10 @@
 <header class="seccion1">
     <nav class="barra-navegacion">
         <ul>
-            <!-- Logo de la página -->
             <li><img src="/images/86EFCE9F-0F6B-4C83-AE0D-9F8FC802699C.webp" alt="Logo de la página" width="45" height="45"></li>
 
-            <!-- Botones de navegación -->
             <li><button class="btn" on:click={() => location.href = '/'}>Inicio</button></li>
-            <li><button class="btn" on:click={() => location.href = '/pokemones/'}>Pokemon</button></li>
+            <li><button class="btn" on:click={() => location.href = '/pokemons/'}>Pokemon</button></li>
             <li><button class="btn" on:click={() => location.href = '/equipos/'}>Equipos</button></li>
             <li><button class="btn" on:click={() => location.href = '#movimientos'}>Movimientos</button></li>
             <li><button class="btn" on:click={() => window.location.href = 'https://www.pokemon.com/el/noticias-pokemon'}>Noticias</button></li>

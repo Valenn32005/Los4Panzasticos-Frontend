@@ -1,5 +1,6 @@
 <script>
     import { writable } from 'svelte/store';
+    import { goto } from '$app/navigation';
 
     export let data;
 
@@ -45,178 +46,225 @@
 <div class="pagina-principal">
     <h1>CREACIÓN DE EQUIPOS</h1>
 
-
-    <form class="equipo-form" method="POST" action="?/create">
-        <label>
-            Nombre del Equipo:
-            <input
-                    name="nombre"
-                    type="text"
-                    bind:value={$equipo.nombre}
-                    autocomplete="off"
-            />
-        </label>
-        <br>
-        <br>
-        <label>
-            Generacion del Equipo:
-            <input
-                    name="generacion"
-                    type="number"
-                    bind:value={$equipo.generacion}
-                    autocomplete="off"
-            />
-        </label>
-        <div>
-            <input type="hidden" name="pokemones_a_crear" value={JSON.stringify($equipo.pokemones_a_crear)} />
-                <h3> INTEGRANTES </h3>
-                {#each $equipo.pokemones_a_crear as pokemon_equipo, index}
-                    <fieldset>
-                        <legend>Pokemon {index + 1}</legend>
-                        <div>
-                        <label for="id-base-{index}">ID Pokemon Base:</label>
-                            <input
-                                id="id-base-{index}"
-                                type="number"
-                                bind:value={pokemon_equipo.id_pokemon_base}
-                                required
-                            />
-                        </div>
-                        <div>
-                            <label for="id_naturaleza-{index}">Naturaleza:</label>
-                            <input
-                                id="id_naturaleza-{index}"
-                                type="number"
-                                bind:value={pokemon_equipo.id_naturaleza}
-                                required
-                            />
-                        </div>
-                        <div>
-                            <label for="id_movimiento_1-{index}">Movimiento 1:</label>
-                            <input
-                                id="id_movimiento_1-{index}"
-                                type="number"
-                                bind:value={pokemon_equipo.id_movimiento_1}
-                                required
-                            />
-                        </div>
-                        <div>
-                            <label for="id_movimiento_2-{index}">Movimiento 2:</label>
-                            <input
-                                id="id_movimiento_2-{index}"
-                                type="number"
-                                bind:value={pokemon_equipo.id_movimiento_2}
-                                
-                            />
-                        </div>
-                        <div>
-                            <label for="id_movimiento_3-{index}">Movimiento 3:</label>
-                            <input
-                                id="id_movimiento_3-{index}"
-                                type="number"
-                                bind:value={pokemon_equipo.id_movimiento_3}
-                                
-                            />
-                        </div>
-                        <div>
-                            <label for="id_movimiento_4-{index}">Movimiento 4:</label>
-                            <input
-                                id="id_movimiento_4-{index}"
-                                type="number"
-                                bind:value={pokemon_equipo.id_movimiento_4}
-                                
-                            />
-                        </div>
-                        <div>
-                            <h2>EV</h2>
-                            <label for="hp-{index}">HP:</label>
-                            <input
-                                id="hp-{index}"
-                                type="number"
-                                bind:value={pokemon_equipo.evs.hp}
-                                required
-                            />
-                        </div>
-                        <div>
-                            <label for="attack-{index}">Ataque:</label>
-                            <input
-                                id="attack-{index}"
-                                type="number"
-                                bind:value={pokemon_equipo.evs.attack}
-                                required
-                            />
-                        </div>
-                        <div>
-                            <label for="defense-{index}">Defensa:</label>
-                            <input
-                                id="defense-{index}"
-                                type="number"
-                                bind:value={pokemon_equipo.evs.defense}
-                                required
-                            />
-                        </div>
-                        <div>
-                            <label for="special_attack-{index}">Ataque Especial:</label>
-                            <input
-                                id="special_attack-{index}"
-                                type="number"
-                                bind:value={pokemon_equipo.evs.special_attack}
-                                required
-                            />
-                        </div>
-                        <div>
-                            <label for="special_defense-{index}">Defensa Especial:</label>
-                            <input
-                                id="special_defense-{index}"
-                                type="number"
-                                bind:value={pokemon_equipo.evs.special_defense}
-                                required
-                            />
-                        </div>
-                        <div>
-                            <label for="speed-{index}">Velocidad:</label>
-                            <input
-                                id="speed-{index}"
-                                type="number"
-                                bind:value={pokemon_equipo.evs.speed}
-                                required
-                            />
-                        </div>
-                        <button type="button" on:click={() => quitarIntegrante(index)}>
-                           Quitar Integrante
-                        </button>
-                    </fieldset>
-                {/each}
-        </div>
-        <button type="button" on:click={agregarIntegrante} disabled={totalIntegrantes >=6}>
-            Agregar Integrante
-        </button>
-
-        <button>Crear</button>
-    </form>
+    <div class="form">
+        <form class="equipo-form" method="POST" action="?/create">
+            <label>
+                Nombre del Equipo:
+                <input
+                        name="nombre"
+                        type="text"
+                        bind:value={$equipo.nombre}
+                        autocomplete="off"
+                />
+            </label>
+            <br>
+            <br>
+            <label>
+                Generacion del Equipo:
+                <input
+                        name="generacion"
+                        type="number"
+                        bind:value={$equipo.generacion}
+                        autocomplete="off"
+                />
+            </label>
+            <div>
+                <input type="hidden" name="pokemones_a_crear" value={JSON.stringify($equipo.pokemones_a_crear)} />
+                    <h3> INTEGRANTES </h3>
+                    {#each $equipo.pokemones_a_crear as pokemon_equipo, index}
+                        <fieldset>
+                            <legend>Pokemon {index + 1}</legend>
+                            <div>
+                            <label for="id-base-{index}">ID Pokemon Base:</label>
+                                <input
+                                    id="id-base-{index}"
+                                    type="number"
+                                    bind:value={pokemon_equipo.id_pokemon_base}
+                                    required
+                                />
+                            </div>
+                            <div>
+                                <label for="id_naturaleza-{index}">Naturaleza:</label>
+                                <input
+                                    id="id_naturaleza-{index}"
+                                    type="number"
+                                    bind:value={pokemon_equipo.id_naturaleza}
+                                    required
+                                />
+                            </div>
+                            <div>
+                                <label for="id_movimiento_1-{index}">Movimiento 1:</label>
+                                <input
+                                    id="id_movimiento_1-{index}"
+                                    type="number"
+                                    bind:value={pokemon_equipo.id_movimiento_1}
+                                    required
+                                />
+                            </div>
+                            <div>
+                                <label for="id_movimiento_2-{index}">Movimiento 2:</label>
+                                <input
+                                    id="id_movimiento_2-{index}"
+                                    type="number"
+                                    bind:value={pokemon_equipo.id_movimiento_2}
+                                    
+                                />
+                            </div>
+                            <div>
+                                <label for="id_movimiento_3-{index}">Movimiento 3:</label>
+                                <input
+                                    id="id_movimiento_3-{index}"
+                                    type="number"
+                                    bind:value={pokemon_equipo.id_movimiento_3}
+                                    
+                                />
+                            </div>
+                            <div>
+                                <label for="id_movimiento_4-{index}">Movimiento 4:</label>
+                                <input
+                                    id="id_movimiento_4-{index}"
+                                    type="number"
+                                    bind:value={pokemon_equipo.id_movimiento_4}
+                                    
+                                />
+                            </div>
+                            <div>
+                                <h2>EV</h2>
+                                <label for="hp-{index}">HP:</label>
+                                <input
+                                    id="hp-{index}"
+                                    type="number"
+                                    bind:value={pokemon_equipo.evs.hp}
+                                    required
+                                />
+                            </div>
+                            <div>
+                                <label for="attack-{index}">Ataque:</label>
+                                <input
+                                    id="attack-{index}"
+                                    type="number"
+                                    bind:value={pokemon_equipo.evs.attack}
+                                    required
+                                />
+                            </div>
+                            <div>
+                                <label for="defense-{index}">Defensa:</label>
+                                <input
+                                    id="defense-{index}"
+                                    type="number"
+                                    bind:value={pokemon_equipo.evs.defense}
+                                    required
+                                />
+                            </div>
+                            <div>
+                                <label for="special_attack-{index}">Ataque Especial:</label>
+                                <input
+                                    id="special_attack-{index}"
+                                    type="number"
+                                    bind:value={pokemon_equipo.evs.special_attack}
+                                    required
+                                />
+                            </div>
+                            <div>
+                                <label for="special_defense-{index}">Defensa Especial:</label>
+                                <input
+                                    id="special_defense-{index}"
+                                    type="number"
+                                    bind:value={pokemon_equipo.evs.special_defense}
+                                    required
+                                />
+                            </div>
+                            <div>
+                                <label for="speed-{index}">Velocidad:</label>
+                                <input
+                                    id="speed-{index}"
+                                    type="number"
+                                    bind:value={pokemon_equipo.evs.speed}
+                                    required
+                                />
+                            </div>
+                            <br>
+                            <button class="button" type="button" on:click={() => quitarIntegrante(index)}>
+                            Quitar Integrante
+                            </button>
+                        </fieldset>
+                    {/each}
+            </div>
+            <br>
+            <button class="button" type="button" on:click={agregarIntegrante} disabled={totalIntegrantes >=6}>
+                Agregar Integrante
+            </button>
+            <br>
+            <br>
+            <button class="button-crear" on:click={goto(`/equipos`)} type="submit" >Crear</button>
+        </form>
+    </div>
 </div>
 
  <style>
 
+    div.form{
+        display: block;
+        text-align: center;
+
+    }
+    
     form {
-        max-width: 500px;
-        margin: auto;
+        display: inline-block;
+        position: center;
+        background-color: #ffffff;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 20px;
+        max-width: 400px;
+        width: 100%;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     }
-    fieldset {
-        border: 1px solid #ccc;
-        padding: 1em;
-        margin-bottom: 1em;
+
+
+    form label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+        color: #555;
     }
-    button {
-        margin-top: 1em;
-        width: 100px;
-    }
-    .equipo-form{
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-    }
-    .pagina-principal {
+
+    .pagina-principal{
         background-color: #f0f0f0;
+        display: block;
+        text-align: center;
     }
+
+
+    .button{
+        padding: 10px 15px;
+        border-radius: 4px;
+        font-size: 16px;
+        background-color: #e7e7e7;
+        color: black;
+        transition-duration: 1s;
+    }
+
+    .button:hover{
+        background-color: #f0f0f0;
+        border: 2px solid #e7e7e7;
+        color: black;
+    }
+
+    .button-crear{
+        padding: 8px 12px;
+        background-color: #f0f0f0;
+        border: 2px solid #76D35F;
+        color: black;
+
+        border-radius: 4px;
+        font-size: 20px;
+        transition-duration: 1s;
+    }
+
+    .button-crear:hover{
+        background-color: #76D35F;
+        color: black;
+    }
+    
  </style>

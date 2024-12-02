@@ -22,10 +22,10 @@
             {/each}
         </tbody>
     </table>
+    <button class="button" on:click={() => location.href = '/equipos/crear_equipo'}>Crear Equipo</button>
 </div>
-
 <style>
-    /* Estilos generales */
+
     body {
         font-family: 'Roboto', sans-serif;
         background-color: #f9f9f9;
@@ -48,9 +48,11 @@
     .pagina-principal {
         padding: 20px;
         background-color: #f9f9f9;
+        display: lock;
+        text-align: center;
     }
 
-    /* Tabla */
+
     table {
         margin: 30px auto;
         border-collapse: collapse;
@@ -75,14 +77,13 @@
     }
 
     tr:nth-child(even) td {
-        background-color: #ffebd1;  /* Cambia color para filas pares */
+        background-color: #ffebd1; 
     }
 
     tr:hover {
-        background-color: #f8c7b7;  /* Color al pasar el ratón */
+        background-color: #f8c7b7;  
     }
 
-    /* Estilos para los enlaces */
     .hover-color {
         text-decoration: none;
         color: black; 
@@ -94,7 +95,6 @@
         font-size: 17px;
     }
 
-    /* Media Queries */
     @media (max-width: 768px) {
         table {
             width: 95%;
@@ -108,6 +108,22 @@
         .titulo {
             font-size: 35px;
         }
+    }
+
+    .button{
+        padding: 12px 15px;
+        background-color: #f0f0f0;
+        border: 2px solid #76D35F;
+        color: black;
+
+        border-radius: 4px;
+        font-size: 20px;
+        transition-duration: 1s;
+    }
+
+    .button:hover{
+        background-color: #76D35F;
+        color: black;
     }
 
 </style>

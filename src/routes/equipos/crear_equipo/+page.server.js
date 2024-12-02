@@ -2,7 +2,6 @@ export const actions = {
     create: async ({ cookies, request }) => {
         
         const data = await request.formData();
-        console.log("JSON GENERADO:", data);
 
         let url = new URL('http://localhost:8000/teams/')
         const response = await fetch(url, {
