@@ -44,17 +44,6 @@
         margin-top: 20px;
     }
 
-    th, td {
-        text-align: center;
-        padding: 12px;
-        border: 1px solid #ffffff;
-    }
-
-    th {
-        background-color: #ff5733;
-        color: white;
-    }
-
     td {
         background-color: #ff5733;
     }

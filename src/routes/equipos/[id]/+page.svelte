@@ -9,7 +9,7 @@
         {#each data.equipo.pokemons_equipo as pokemon}
             <div class="lista-vertical">
                 <div class="header-rojo">
-                    <h3><a href="/pokemones/{pokemon.id_pokemon_base}" class="hover-color">{pokemon.pokemon_base.nombre}</a></h3>                
+                    <h3><a href="/pokemons/{pokemon.id_pokemon_base}" class="hover-color">{pokemon.pokemon_base.nombre}</a></h3>                
                 </div>
                 <div class="img-table">
                     <img src ={pokemon.pokemon_base.imagen} alt="{pokemon.pokemon_base.nombre}"/>
@@ -41,7 +41,7 @@
                         <tbody>
                             {#each [pokemon.movimiento_1,pokemon.movimiento_2,pokemon.movimiento_3,pokemon.movimiento_4].filter(mov => mov !== null) as movimiento}
                                 <tr>
-                                    <td class="hover-name"><a href="/moves/{movimiento.id_movimiento}">{movimiento.nombre}</a></td>
+                                    <td class="hover-name"><a href="/movimientos/{movimiento.id_movimiento}">{movimiento.nombre}</a></td>
                                     <td>{movimiento.tipo}</td>
                                     <td>{movimiento.effect}</td>
                                 </tr>
@@ -52,57 +52,68 @@
             </div>
         {/each}
     </div>
+    <br>
+    <button class="button" on:click={() => location.href = `/equipos/${data.id_equipo}/actualizar_equipo`}>Actualizar Equipo</button>
+    <br>
+    <br>
+    <form method="POST" action="?/eliminar_equipo">
+        <button class="button-eliminar" on:click={goto('/equipos')}>Eliminar</button>
+    </form>
+    <br>
 </div>
+
 
 <style>
 
     .hover-color {
-        text-decoration: none; /* Elimina el subrayado del enlace */
-        color: white; /* Color inicial del texto */
-        transition: color 0.3s ease; /* Añade una animación suave al cambiar el color */
+        text-decoration: none; 
+        color: white; 
+        transition: color 0.3s ease; 
     }
     
     .hover-color:hover {
-        color: black; /* Cambia el color cuando pasas el mouse por encima */
+        color: black; 
     }
 
     .app {
-        background-color: #f0f0f0; /* Cambia este color por el que desees */
-        margin: 0; /* Asegúrate de que no haya márgenes */
+        background-color: #f0f0f0; 
+        margin: 0; 
         padding: 0;
-        font-family: Arial, sans-serif; /* Opcional: define una fuente global */
+        font-family: Arial, sans-serif; 
+        display: block;
+        text-align: center;
     }
 
     .titulo{
-        font-size: 2.5rem; /* Ajusta el tamaño de la fuente */
-        color: #333; /* Cambia el color del texto */
-        text-align: center; /* Centra el texto */
-        font-weight: bold; /* Haz el texto más grueso */
-        text-transform: uppercase; /* Convierte el texto a mayúsculas */
-        margin-bottom: 20px; /* Añade espacio inferior */
-        background-color: #f0f0f0; /* Fondo claro */
-        padding: 10px 20px; /* Espaciado interno */
+        font-size: 2.5rem; 
+        color: #333; 
+        text-align: center;
+        font-weight: bold;
+        text-transform: uppercase; 
+        margin-bottom: 20px; 
+        background-color: #f0f0f0; 
+        padding: 10px 20px; 
     }
 
     .sub-titulo{
-        font-size: 1.5rem; /* Tamaño para el subtítulo */
-        color: #333; /* Color más tenue */
-        text-align: center; /* Centra el subtítulo */
-        margin-top: 10px; /* Espaciado superior */
-        font-style: italic; /* Hace el texto en cursiva */
+        font-size: 1.5rem; 
+        color: #333;
+        text-align: center; 
+        margin-top: 10px; 
+        font-style: italic; 
     }
 
     .texto-pokemones {
         display: inline-block;
-        background-color: #f9f9f9; /* Fondo claro */
-        border: 1px solid #ddd; /* Borde sutil */
-        border-radius: 5px; /* Bordes redondeados */
+        background-color: #f9f9f9; 
+        border: 1px solid #ddd; 
+        border-radius: 5px; 
         padding: 5px;
-        margin: 5px 0; /* Separación entre elementos */
-        font-size: 14px; /* Ajuste del tamaño de fuente */
-        font-family: Arial, sans-serif; /* Fuente clara */
-        color: #333; /* Texto más oscuro */
-        box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1); /* Sombra para dar profundidad */
+        margin: 5px 0;
+        font-size: 14px;
+        font-family: Arial, sans-serif;
+        color: #333;
+        box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
     }
 
     .texto{
@@ -120,7 +131,7 @@
     .lista-horizontal {
         display: flex;
         flex-wrap: wrap;
-        gap: 10px; /* Reduce el espacio entre tarjetas */
+        gap: 10px; 
         justify-content: center;
         padding: 15px;
     }
@@ -128,20 +139,20 @@
     .img-table{
         margin: 10px;
         background-color: #fcdeb8d8;
-        border: 2px solid #000; /* Agrega un borde */
-        border-radius: 100px; /* Define el radio de los bordes */
+        border: 2px solid #000; 
+        border-radius: 100px; 
     }
 
     .lista-vertical {
         background-color: rgba(13, 114, 182, 0.623);
-        width: 250px; /* Tamaño consistente para las tarjetas */
-        max-width: 100%; /* Permite adaptarse al contenedor */
+        width: 250px; 
+        max-width: 100%; 
         padding: 10px;
-        box-sizing: border-box; /* Asegura que los paddings no afecten el ancho total */
-        margin: 0 auto; /* Centra la tarjeta */
-        border: 2px solid #000; /* Agrega un borde */
-        border-radius: 10px; /* Define el radio de los bordes */
-        overflow: hidden; /* Oculta el desbordamiento del contenido */
+        box-sizing: border-box; 
+        margin: 0 auto;
+        border: 2px solid #000; 
+        border-radius: 10px; 
+        overflow: hidden; 
     }
 
     .header-rojo {
@@ -149,21 +160,21 @@
         color: white;
         padding: 10px;
         text-align: center;
-        border: 2px solid #f35c5c; /* Agrega un borde */
-        border-radius: 10px; /* Define el radio de los bordes */
+        border: 2px solid #f35c5c; 
+        border-radius: 10px; 
         box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
     }
 
 
     .lista-vertical img {
-        display: block; /* Convierte la imagen en un elemento de bloque */
-        margin: 0 auto; /* Centra horizontalmente la imagen */
-        max-width: 100px; /* Ajusta el tamaño máximo de la imagen */
-        height: auto; /* Mantén la proporción de la imagen */
+        display: block; 
+        margin: 0 auto; 
+        max-width: 100px; 
+        height: auto;
     }
 
     .moves table {
-        width: 100%; /* La tabla ocupa todo el ancho del contenedor */
+        width: 100%;
         border-collapse: collapse;
         margin-top: 10px;
     }
@@ -171,16 +182,16 @@
     .moves th,
     .moves td {
         font-size: 12px;
-        border: 1px solid #ddd; /* Bordes alrededor de las celdas */
-        padding: 8px; /* Espaciado dentro de las celdas */
-        text-align: left; /* Alinea el texto a la izquierda */
-        word-wrap: break-word; /* Permite que el texto largo se ajuste a la celda */
-        white-space: normal; /* Permite que el texto ocupe varias líneas */
+        border: 1px solid #ddd;
+        padding: 8px; 
+        text-align: left; 
+        word-wrap: break-word;
+        white-space: normal; 
     }
 
     .moves th {
-        background-color: #f4f4f4; /* Color de fondo para los encabezados */
-        font-weight: bold; /* Hace el texto del encabezado más grueso */
+        background-color: #f4f4f4; 
+        font-weight: bold;
     }
 
     .moves a {
@@ -190,13 +201,44 @@
     }
 
     .moves a:hover {
-        color: rgb(127, 53, 247); /* Cambia el color cuando pasas el mouse por encima */
+        color: rgb(127, 53, 247);
     }
 
     .moves tr {
         background-color: #f4f4f4;
     }
     .moves tr:hover {
-        background-color: #f1f1f1; /* Efecto de hover en las filas */
+        background-color: #f1f1f1; 
+    }
+    .button{
+        padding: 12px 15px;
+        background-color: #f0f0f0;
+        border: 2px solid #76D35F;
+        color: black;
+
+        border-radius: 4px;
+        font-size: 20px;
+        transition-duration: 1s;
+    }
+
+    .button:hover{
+        background-color: #76D35F;
+        color: black;
+    }
+
+    .button-eliminar{
+        padding: 12px 15px;
+        background-color: #f0f0f0;
+        border: 2px solid #FF3605;
+        color: black;
+
+        border-radius: 4px;
+        font-size: 20px;
+        transition-duration: 1s;
+    }
+
+    .button-eliminar:hover{
+        background-color: #FF3605;
+        color: black;
     }
 </style>

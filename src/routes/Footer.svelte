@@ -48,9 +48,9 @@
 <style>
     /* Footer */
     footer {
-        background-color: #000000; /* Fondo negro para todo el footer */
-        color: white; /* Para que el texto sea blanco y se vea sobre el fondo negro */
-        padding: 20px 0; /* Agrega algo de espacio dentro del footer */
+        background-color: #000000; 
+        color: white; 
+        padding: 20px 0; 
     }
 
     footer p {
@@ -70,20 +70,20 @@
     }
 
     footer th {
-        background-color: #ff5733; /* Fondo naranja para las cabeceras de la tabla */
+        background-color: #ff5733; 
     }
 
     footer td {
-        background-color: #000000; /* Fondo negro para las celdas */
+        background-color: #000000; 
     }
 
     footer td a {
-        color: white; /* Color blanco para los enlaces dentro de las celdas */
+        color: white; 
         text-decoration: none;
     }
 
     footer td a:hover {
-        text-decoration: underline; /* Subraya los enlaces cuando se pasa el cursor sobre ellos */
+        text-decoration: underline; 
     }
     /* Estilos para las imágenes */
     .fondofotos {
