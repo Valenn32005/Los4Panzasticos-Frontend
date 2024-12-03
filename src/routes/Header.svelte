@@ -9,14 +9,12 @@
             <li><button class="btn" on:click={() => location.href = '/movimientos/'}>Movimientos</button></li>
             <li><button class="btn" on:click={() => window.location.href = 'https://www.pokemon.com/el/noticias-pokemon'}>Noticias</button></li>
 
-            <!-- Logo o imagen adicional -->
             <li><img src="/images/images.png" alt="Imagen adicional" width="100" height="45"></li>
         </ul>
     </nav>
 </header>
 
 <style>
-/* Estilos generales para asegurarse que el header ocupe toda la parte superior */
     .seccion1 {
         background-color: #ff5733;
         padding: 10px 20px;

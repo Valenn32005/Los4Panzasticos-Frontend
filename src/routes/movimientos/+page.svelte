@@ -1,10 +1,29 @@
 <script>
-    export let data;
+  import Typeahead from "svelte-typeahead";
+  
+  let { data } = $props();
+
+  let movimientoPre = $state({})
+
+  function goToPokemonPage() {
+    window.location.href = `/movimientos/${movimientoPre.id_movimiento}`;
+  }
 </script>
 
 <div class="pagina-principal">
     <h1 class="titulo">MOVIMIENTOS</h1>
-    
+    <p style="margin-left:10px; font-size: 24px; margin-bottom: 5px;">Buscar movimientos</p>
+    <Typeahead
+      style="margin-left:10px; width: 300px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px; display: flex;"
+      hideLabel
+      placeholder="Buscar movimiento por nombre"
+      data={data.movimientos}
+      extract={(movimiento) => `${movimiento.id_movimiento} - ${movimiento.nombre}`}
+      on:select={({ detail }) => movimientoPre = detail.original}
+    />
+    {#if movimientoPre && movimientoPre.id_movimiento}
+      <button class="search-button" onclick={goToPokemonPage}> Buscar</button>
+    {/if}
     <table>
         <thead>
             <tr>
@@ -39,7 +58,6 @@
 
     .pagina-principal {
         padding: 20px;
-        background-color: #f9f9f9;
     }
 
     /* Tabla */
@@ -85,6 +103,21 @@
         color: #ff5733;
         font-size: 17px;
     }
+
+    .search-button {
+      margin:10px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  
+    .search-button:hover {
+      background-color: #45a049;
+    }    
 
     /* Media Queries */
     @media (max-width: 768px) {

@@ -1,18 +1,8 @@
 <style>
-    /* Estilos generales */
-    body {
-        font-family: 'Roboto', sans-serif;
-        background-color: #f0f0f0;
-        margin: 0;
-        padding: 0;
-        overflow-x: hidden;
-        box-sizing: border-box;
-        color: #333;
-    }
     .letras {
         text-align: center;
     }
-    .seccion1, .seccion2, .seccion3 {
+    .seccion2{
         width: 100%;
         overflow: hidden;
         padding: 20px;
@@ -45,7 +35,10 @@
     }
 
     td {
-        background-color: #ff5733;
+        text-align: center;
+        padding: 12px;
+        border: 1px solid #ffffff;
+        background-color: #c9303d;
     }
 
 </style>

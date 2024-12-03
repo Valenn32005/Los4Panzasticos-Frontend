@@ -70,7 +70,7 @@
     }
 
     footer th {
-        background-color: #ff5733; 
+        background-color: #c9303d; 
     }
 
     footer td {
@@ -123,12 +123,12 @@
     }
 
     th {
-        background-color: #ff5733;
+        background-color: #c9303d;
         color: white;
     }
 
     td {
-        background-color: #ff5733;
+        background-color: #c9303d;
     }
 
     footer table {
@@ -142,7 +142,7 @@
     }
 
     footer th {
-        background-color: #ff5733;
+        background-color: #c9303d;
     }
 
     footer td {

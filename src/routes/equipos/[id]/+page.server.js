@@ -11,7 +11,6 @@ export async function load({ params }) {
  
     let equipo = await response.json();
     let id_equipo = params.id;
-    console.log(equipo);
     return {
         equipo,
         id_equipo
