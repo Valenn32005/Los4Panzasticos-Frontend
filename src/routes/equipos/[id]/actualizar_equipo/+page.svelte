@@ -95,6 +95,14 @@
                                     required
                                 />
                             </div>
+                            <Typeahead
+                            label="Seleccionar Naturaleza"
+                            placeholder={`Buscar Naturaleza por nombre`}
+                            data={data.natures}
+                            extract={(naturaleza) => `${naturaleza.nombre}`}
+                            on:select={({ detail })=> pokemon_equipo.id_naturaleza = detail.original.id_naturalezas}
+                            inputAfterSelect='clear'
+                            />
                             <div>
                                 <label for="id_naturaleza-{index}">Naturaleza:</label>
                                 <input

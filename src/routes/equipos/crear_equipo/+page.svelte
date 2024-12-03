@@ -1,6 +1,6 @@
 <script>
+    import Typeahead from "svelte-typeahead";
     import { writable } from 'svelte/store';
-    import { goto } from '$app/navigation';
 
     export let data;
 
@@ -74,6 +74,14 @@
                     {#each $equipo.pokemones_a_crear as pokemon_equipo, index}
                         <fieldset>
                             <legend>Pokemon {index + 1}</legend>
+                            <Typeahead
+                            label="Seleccionar Pokemon Base"
+                            placeholder={`Buscar Pokemon Base por nombre`}
+                            data={data.pokemones}
+                            extract={(pokemon_equipo) => `${pokemon_equipo.nombre}`}
+                            on:select={({ detail })=> pokemon_equipo.id_pokemon_base = detail.original.id_pokemon}
+                            inputAfterSelect='clear'
+                            />
                             <div>
                             <label for="id-base-{index}">ID Pokemon Base:</label>
                                 <input
@@ -83,6 +91,14 @@
                                     required
                                 />
                             </div>
+                            <Typeahead
+                            label="Seleccionar Naturaleza"
+                            placeholder={`Buscar Naturaleza por nombre`}
+                            data={data.natures}
+                            extract={(naturaleza) => `${naturaleza.nombre}`}
+                            on:select={({ detail })=> pokemon_equipo.id_naturaleza = detail.original.id_naturalezas}
+                            inputAfterSelect='clear'
+                            />
                             <div>
                                 <label for="id_naturaleza-{index}">Naturaleza:</label>
                                 <input
@@ -196,7 +212,7 @@
             </button>
             <br>
             <br>
-            <button class="button-crear" on:click={goto(`/equipos`)} type="submit" >Crear</button>
+            <button class="button-crear" type="submit" >Crear</button>
         </form>
     </div>
 </div>

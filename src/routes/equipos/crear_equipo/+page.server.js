@@ -1,3 +1,23 @@
+export async function load({ params }) {
+    let url = new URL(`http://localhost:8000/pokemons/`)
+    const pokemonesResponse = await fetch(url);
+    if (!pokemonesResponse.ok) {
+        throw new Error(`Response status: ${pokemonesResponse.status}`);
+    }
+    let pokemones = await pokemonesResponse.json();
+    let url_naturalezas = new URL(`http://localhost:8000/natures/`)
+    const naturalezasResponse = await fetch(url_naturalezas);
+    if(!naturalezasResponse.ok){
+        throw new Error(`Response status: ${naturalezasResponse.status}`);
+    }
+    
+    let natures = await naturalezasResponse.json();
+    return {
+        pokemones,
+        natures
+    };
+ }
+
 export const actions = {
     create: async ({ cookies, request }) => {
         
